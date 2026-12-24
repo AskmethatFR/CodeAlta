@@ -716,6 +716,7 @@ internal sealed partial class GlobalConfigService
             definition.UseNativeMemory = definition.ProviderType == "claude-code"
                 ? (edit.UseNativeMemory is { } useNativeMemory ? (useNativeMemory ? true : null) : definition.UseNativeMemory)
                 : null;
+            definition.NativeSubagents = definition.ProviderType == "claude-code" ? definition.NativeSubagents : null;
             // So is its configuration folder: the account it runs with.
             definition.ConfigDir = definition.ProviderType == "claude-code" ? Optional(edit.ConfigDir) : null;
             // And the variables it starts with: a token of the account, which a sandbox on macOS needs.
